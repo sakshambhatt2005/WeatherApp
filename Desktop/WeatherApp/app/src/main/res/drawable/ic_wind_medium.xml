@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Medium wind - two lines -->
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M2,8h14c1.1,0 2,0.9 2,2s-0.9,2 -2,2H2V8z"/>
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M2,12h10c1.1,0 2,0.9 2,2s-0.9,2 -2,2H2V12z"/>
+    
+    <!-- Wind direction arrows -->
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M18,9l-2,2l2,2V9z"/>
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M14,13l-2,2l2,2V13z"/>
+</vector>

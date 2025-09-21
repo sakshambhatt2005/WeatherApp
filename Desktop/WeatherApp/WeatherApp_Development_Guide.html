@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App Development Guide</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        
+        h2 {
+            color: #2980b9;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        
+        h3 {
+            color: #27ae60;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        
+        h4 {
+            color: #e74c3c;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        
+        .toc {
+            background-color: #ecf0f1;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+        }
+        
+        .toc h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        
+        .toc ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .toc li {
+            margin: 8px 0;
+        }
+        
+        .toc a {
+            text-decoration: none;
+            color: #2980b9;
+            font-weight: 500;
+        }
+        
+        .toc a:hover {
+            color: #e74c3c;
+        }
+        
+        code {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 3px;
+            padding: 2px 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            color: #e74c3c;
+        }
+        
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #3498db;
+        }
+        
+        pre code {
+            background-color: transparent;
+            border: none;
+            padding: 0;
+            color: #ecf0f1;
+            font-size: 0.9em;
+        }
+        
+        .file-path {
+            background-color: #34495e;
+            color: #ecf0f1;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            margin: 10px 0;
+            display: inline-block;
+        }
+        
+        .feature-box {
+            background-color: #e8f5e8;
+            border-left: 4px solid #27ae60;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .warning-box {
+            background-color: #fdf2e9;
+            border-left: 4px solid #e67e22;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .info-box {
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        ul, ol {
+            margin: 10px 0;
+            padding-left: 30px;
+        }
+        
+        li {
+            margin: 5px 0;
+        }
+        
+        .highlight {
+            background-color: #fff3cd;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #3498db;
+        }
+        
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        
+        @media print {
+            body {
+                background-color: white;
+            }
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Weather App Development Guide</h1>
+        <p style="text-align: center; font-size: 1.2em; color: #7f8c8d; margin-bottom: 40px;">
+            Complete Step-by-Step Tutorial for Building a Functional Android Weather App
+        </p>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">25+</div>
+                <div class="stat-label">Files Created</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">1000+</div>
+                <div class="stat-label">Lines of Code</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Features</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">4</div>
+                <div class="stat-label">API Endpoints</div>
+            </div>
+        </div>
+
+        <div class="toc">
+            <h3>📋 Table of Contents</h3>
+            <ul>
+                <li><a href="#overview">1. Project Overview</a></li>
+                <li><a href="#setup">2. Initial Setup</a></li>
+                <li><a href="#ui-design">3. UI Design Implementation</a></li>
+                <li><a href="#data-models">4. Data Models</a></li>
+                <li><a href="#api-integration">5. API Integration</a></li>
+                <li><a href="#location-services">6. Location Services</a></li>
+                <li><a href="#search-functionality">7. Search Functionality</a></li>
+                <li><a href="#weather-icons">8. Weather Icon System</a></li>
+                <li><a href="#error-handling">9. Error Handling</a></li>
+                <li><a href="#final-implementation">10. Final Implementation</a></li>
+            </ul>
+        </div>
+
+        <h2 id="overview">1. Project Overview</h2>
+        
+        <div class="feature-box">
+            <h4>🌟 App Features</h4>
+            <ul>
+                <li><strong>Real-time weather data</strong> from OpenWeatherMap API</li>
+                <li><strong>Location-based weather</strong> with GPS integration</li>
+                <li><strong>City search functionality</strong> with real-time results</li>
+                <li><strong>Current weather display</strong> with temperature, conditions, and statistics</li>
+                <li><strong>Hourly forecast</strong> (next 5 hours)</li>
+                <li><strong>7-day forecast</strong> with detailed information</li>
+                <li><strong>Dynamic weather icons</strong> based on actual conditions</li>
+                <li><strong>Modern Material Design</strong> UI with dark purple theme</li>
+            </ul>
+        </div>
+
+        <h4>🛠️ Technology Stack</h4>
+        <ul>
+            <li><strong>Language:</strong> Kotlin</li>
+            <li><strong>UI:</strong> XML layouts with Material Design</li>
+            <li><strong>Networking:</strong> Retrofit 2.9.0</li>
+            <li><strong>Location:</strong> Google Play Services Location</li>
+            <li><strong>Asynchronous:</strong> Kotlin Coroutines</li>
+            <li><strong>API:</strong> OpenWeatherMap REST API</li>
+        </ul>
+
+        <h2 id="setup">2. Initial Setup</h2>
+        
+        <h3>📁 Project Structure</h3>
+        <pre><code>WeatherApp/
+├── app/
+│   ├── src/main/
+│   │   ├── java/com/saksham/weatherapp/
+│   │   │   ├── MainActivity.kt
+│   │   │   ├── ForecastActivity.kt
+│   │   │   ├── WeatherApplication.kt
+│   │   │   ├── api/
+│   │   │   │   ├── WeatherApiService.kt
+│   │   │   │   └── ApiClient.kt
+│   │   │   ├── models/
+│   │   │   │   ├── WeatherResponse.kt
+│   │   │   │   └── ForecastResponse.kt
+│   │   │   ├── repository/
+│   │   │   │   └── WeatherRepository.kt
+│   │   │   └── utils/
+│   │   │       └── WeatherIconMapper.kt
+│   │   ├── res/
+│   │   │   ├── layout/
+│   │   │   ├── drawable/
+│   │   │   └── values/
+│   │   └── AndroidManifest.xml
+│   └── build.gradle.kts</code></pre>
+
+        <h3>📦 Dependencies Configuration</h3>
+        <div class="file-path">app/build.gradle.kts</div>
+        <pre><code>dependencies {
+    // Core Android
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.appcompat)
+    implementation(libs.material)
+    implementation(libs.androidx.activity)
+    implementation(libs.androidx.constraintlayout)
+    implementation("androidx.cardview:cardview:1.0.0")
+    
+    // Networking
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+    implementation("com.squareup.okhttp3:logging-interceptor:4.11.0")
+    
+    // Location services
+    implementation("com.google.android.gms:play-services-location:21.0.1")
+    
+    // Permissions
+    implementation("com.karumi:dexter:6.2.3")
+    
+    // Image loading
+    implementation("com.github.bumptech.glide:glide:4.16.0")
+}</code></pre>
+
+        <h3>🔐 Permissions Setup</h3>
+        <div class="file-path">app/src/main/AndroidManifest.xml</div>
+        <pre><code>&lt;manifest xmlns:android="http://schemas.android.com/apk/res/android"&gt;
+    &lt;!-- Permissions --&gt;
+    &lt;uses-permission android:name="android.permission.INTERNET" /&gt;
+    &lt;uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" /&gt;
+    &lt;uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" /&gt;
+    &lt;uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" /&gt;
+
+    &lt;application
+        android:name=".WeatherApplication"
+        android:usesCleartextTraffic="true"&gt;
+        &lt;!-- Activities --&gt;
+    &lt;/application&gt;
+&lt;/manifest&gt;</code></pre>
+
+        <h2 id="ui-design">3. UI Design Implementation</h2>
+        
+        <h3>🎨 Color Scheme</h3>
+        <div class="file-path">app/src/main/res/values/colors.xml</div>
+        <pre><code>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;resources&gt;
+    &lt;!-- Weather App Colors --&gt;
+    &lt;color name="dark_purple"&gt;#FF2D1B69&lt;/color&gt;
+    &lt;color name="light_purple"&gt;#FF4A3C8A&lt;/color&gt;
+    &lt;color name="light_blue"&gt;#FF87CEEB&lt;/color&gt;
+    &lt;color name="card_background"&gt;#FF3A2A7A&lt;/color&gt;
+    &lt;color name="text_primary"&gt;#FFFFFFFF&lt;/color&gt;
+    &lt;color name="text_secondary"&gt;#FFB0B0B0&lt;/color&gt;
+    &lt;color name="accent_yellow"&gt;#FFFFD700&lt;/color&gt;
+    &lt;color name="accent_blue"&gt;#FF4169E1&lt;/color&gt;
+    &lt;color name="transparent"&gt;#00000000&lt;/color&gt;
+&lt;/resources&gt;</code></pre>
+
+        <h3>📱 Main Activity Layout Structure</h3>
+        <div class="file-path">app/src/main/res/layout/activity_main.xml</div>
+        <pre><code>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dark_purple"&gt;
+
+    &lt;LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"&gt;
+
+        &lt;!-- Header with Search --&gt;
+        &lt;LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"&gt;
+
+            &lt;ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_menu"
+                android:tint="@color/white" /&gt;
+
+            &lt;TextView
+                android:id="@+id/location_text"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Loading..."
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:gravity="center" /&gt;
+
+            &lt;ImageView
+                android:id="@+id/search_icon"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_search"
+                android:tint="@color/white"
+                android:clickable="true" /&gt;
+
+        &lt;/LinearLayout&gt;
+
+        &lt;!-- Search Bar (Initially Hidden) --&gt;
+        &lt;LinearLayout
+            android:id="@+id/search_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:background="@drawable/search_background"
+            android:padding="12dp"
+            android:visibility="gone"&gt;
+
+            &lt;EditText
+                android:id="@+id/search_edit_text"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Search city..."
+                android:textColor="@color/white"
+                android:textColorHint="@color/text_secondary" /&gt;
+
+            &lt;ImageView
+                android:id="@+id/close_search"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_arrow_back"
+                android:tint="@color/white"
+                android:clickable="true" /&gt;
+
+        &lt;/LinearLayout&gt;
+
+        &lt;!-- Main Weather Card --&gt;
+        &lt;androidx.cardview.widget.CardView
+            android:id="@+id/weather_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="8dp"
+            app:cardBackgroundColor="@color/card_background"&gt;
+
+            &lt;!-- Weather content --&gt;
+        &lt;/androidx.cardview.widget.CardView&gt;
+
+    &lt;/LinearLayout&gt;
+
+&lt;/ScrollView&gt;</code></pre>
+
+        <h3>🎯 Weather Icon Drawables</h3>
+        <div class="file-path">app/src/main/res/drawable/ic_sunny.xml</div>
+        <pre><code>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"&gt;
+    
+    &lt;!-- Sun circle --&gt;
+    &lt;path
+        android:fillColor="@color/accent_yellow"
+        android:pathData="M12,7c-2.76,0 -5,2.24 -5,5s2.24,5 5,5 5,-2.24 5,-5 -2.24,-5 -5,-5z"/&gt;
+    
+    &lt;!-- Sun rays --&gt;
+    &lt;path
+        android:fillColor="@color/accent_yellow"
+        android:pathData="M2,13h2c0.55,0 1,-0.45 1,-1s-0.45,-1 -1,-1L2,11c-0.55,0 -1,0.45 -1,1s0.45,1 1,1z"/&gt;
+    &lt;!-- Additional rays... --&gt;
+    
+&lt;/vector&gt;</code></pre>
+
+        <h2 id="data-models">4. Data Models</h2>
+        
+        <h3>🌤️ Weather Response Model</h3>
+        <div class="file-path">app/src/main/java/com/saksham/weatherapp/models/WeatherResponse.kt</div>
+        <pre><code>package com.saksham.weatherapp.models
+
+data class WeatherResponse(
+    val coord: Coord,
+    val weather: List&lt;Weather&gt;,
+    val base: String,
+    val main: Main,
+    val visibility: Int,
+    val wind: Wind,
+    val clouds: Clouds,
+    val dt: Long,
+    val sys: Sys,
+    val timezone: Int,
+    val id: Int,
+    val name: String,
+    val cod: Int
+)
+
+data class Coord(
+    val lon: Double,
+    val lat: Double
+)
+
+data class Weather(
+    val id: Int,
+    val main: String,
+    val description: String,
+    val icon: String
+)
+
+data class Main(
+    val temp: Double,
+    val feels_like: Double,
+    val temp_min: Double,
+    val temp_max: Double,
+    val pressure: Int,
+    val humidity: Int
+)
+
+data class Wind(
+    val speed: Double,
+    val deg: Int
+)
+
+data class Clouds(
+    val all: Int
+)
+
+data class Sys(
+    val type: Int,
+    val id: Int,
+    val country: String,
+    val sunrise: Long,
+    val sunset: Long
+)</code></pre>
+
+        <h3>📅 Forecast Response Model</h3>
+        <div class="file-path">app/src/main/java/com/saksham/weatherapp/models/ForecastResponse.kt</div>
+        <pre><code>package com.saksham.weatherapp.models
+
+data class ForecastResponse(
+    val cod: String,
+    val message: Int,
+    val cnt: Int,
+    val list: List&lt;ForecastItem&gt;,
+    val city: City
+)
+
+data class ForecastItem(
+    val dt: Long,
+    val main: Main,
+    val weather: List&lt;Weather&gt;,
+    val clouds: Clouds,
+    val wind: Wind,
+    val visibility: Int,
+    val pop: Double,
+    val sys: Sys,
+    val dt_txt: String
+)
+
+data class City(
+    val id: Int,
+    val name: String,
+    val coord: Coord,
+    val country: String,
+    val population: Int,
+    val timezone: Int,
+    val sunrise: Long,
+    val sunset: Long
+)</code></pre>
+
+        <h2 id="api-integration">5. API Integration</h2>
+        
+        <h3>🌐 API Service Interface</h3>
+        <div class="file-path">app/src/main/java/com/saksham/weatherapp/api/WeatherApiService.kt</div>
+        <pre><code>package com.saksham.weatherapp.api
+
+import com.saksham.weatherapp.models.ForecastResponse
+import com.saksham.weatherapp.models.WeatherResponse
+import retrofit2.Response
+import retrofit2.http.GET
+import retrofit2.http.Query
+
+interface WeatherApiService {
+    
+    @GET("weather")
+    suspend fun getCurrentWeather(
+        @Query("lat") latitude: Double,
+        @Query("lon") longitude: Double,
+        @Query("appid") apiKey: String,
+        @Query("units") units: String = "metric"
+    ): Response&lt;WeatherResponse&gt;
+    
+    @GET("weather")
+    suspend fun getCurrentWeatherByCity(
+        @Query("q") cityName: String,
+        @Query("appid") apiKey: String,
+        @Query("units") units: String = "metric"
+    ): Response&lt;WeatherResponse&gt;
+    
+    @GET("forecast")
+    suspend fun getForecast(
+        @Query("lat") latitude: Double,
+        @Query("lon") longitude: Double,
+        @Query("appid") apiKey: String,
+        @Query("units") units: String = "metric"
+    ): Response&lt;ForecastResponse&gt;
+    
+    @GET("forecast")
+    suspend fun getForecastByCity(
+        @Query("q") cityName: String,
+        @Query("appid") apiKey: String,
+        @Query("units") units: String = "metric"
+    ): Response&lt;ForecastResponse&gt;
+}</code></pre>
+
+        <h3>🔧 API Client Configuration</h3>
+        <div class="file-path">app/src/main/java/com/saksham/weatherapp/api/ApiClient.kt</div>
+        <pre><code>package com.saksham.weatherapp.api
+
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
+
+object ApiClient {
+    private const val BASE_URL = "https://api.openweathermap.org/data/2.5/"
+    
+    private val retrofit: Retrofit by lazy {
+        Retrofit.Builder()
+            .baseUrl(BASE_URL)
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+    }
+    
+    val weatherApiService: WeatherApiService by lazy {
+        retrofit.create(WeatherApiService::class.java)
+    }
+}</code></pre>
+
+        <h3>📚 Repository Pattern</h3>
+        <div class="file-path">app/src/main/java/com/saksham/weatherapp/repository/WeatherRepository.kt</div>
+        <pre><code>package com.saksham.weatherapp.repository
+
+import com.saksham.weatherapp.api.ApiClient
+import com.saksham.weatherapp.models.ForecastResponse
+import com.saksham.weatherapp.models.WeatherResponse
+
+class WeatherRepository {
+    private val apiService = ApiClient.weatherApiService
+    private val apiKey = "5b47f90f469af0811e295509554cbaca"
+    
+    suspend fun getCurrentWeather(latitude: Double, longitude: Double): Result&lt;WeatherResponse&gt; {
+        return try {
+            val response = apiService.getCurrentWeather(latitude, longitude, apiKey)
+            if (response.isSuccessful) {
+                Result.success(response.body()!!)
+            } else {
+                Result.failure(Exception("Failed to fetch weather data: ${response.code()}"))
+            }
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+    
+    suspend fun getCurrentWeatherByCity(cityName: String): Result&lt;WeatherResponse&gt; {
+        return try {
+            val response = apiService.getCurrentWeatherByCity(cityName, apiKey)
+            if (response.isSuccessful) {
+                Result.success(response.body()!!)
+            } else {
+                Result.failure(Exception("Failed to fetch weather data: ${response.code()}"))
+            }
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+    
+    suspend fun getForecast(latitude: Double, longitude: Double): Result&lt;ForecastResponse&gt; {
+        return try {
+            val response = apiService.getForecast(latitude, longitude, apiKey)
+            if (response.isSuccessful) {
+                Result.success(response.body()!!)
+            } else {
+                Result.failure(Exception("Failed to fetch forecast data: ${response.code()}"))
+            }
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+}</code></pre>
+
+        <h2 id="location-services">6. Location Services</h2>
+        
+        <h3>📍 Location Permission Handling</h3>
+        <div class="file-path">app/src/main/java/com/saksham/weatherapp/MainActivity.kt</div>
+        <pre><code>class MainActivity : AppCompatActivity() {
+    
+    private lateinit var fusedLocationClient: FusedLocationProviderClient
+    
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+        
+        initializeServices()
+        requestLocationPermission()
+    }
+    
+    private fun initializeServices() {
+        fusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
+        weatherRepository = WeatherRepository()
+    }
+    
+    private fun requestLocationPermission() {
+        if (ActivityCompat.checkSelfPermission(
+                this,
+                Manifest.permission.ACCESS_FINE_LOCATION
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(Manifest.permission.ACCESS_FINE_LOCATION),
+                LOCATION_PERMISSION_REQUEST_CODE
+            )
+        } else {
+            getCurrentLocation()
+        }
+    }
+    
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array&lt;out String&gt;,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == LOCATION_PERMISSION_REQUEST_CODE) {
+            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                getCurrentLocation()
+            } else {
+                // Fallback to default location
+                loadWeatherByCoordinates(51.5074, -0.1278, "London")
+            }
+        }
+    }
+    
+    private fun getCurrentLocation() {
+        if (ActivityCompat.checkSelfPermission(
+                this,
+                Manifest.permission.ACCESS_FINE_LOCATION
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            return
+        }
+        
+        fusedLocationClient.lastLocation.addOnSuccessListener { location: Location? -&gt;
+            if (location != null) {
+                loadWeatherByCoordinates(location.latitude, location.longitude, "Current Location")
+            } else {
+                loadWeatherByCoordinates(51.5074, -0.1278, "London")
+            }
+        }
+    }
+    
+    companion object {
+        private const val LOCATION_PERMISSION_REQUEST_CODE = 1001
+    }
+}</code></pre>
+
+        <h3>🌤️ Weather Data Loading</h3>
+        <pre><code>private fun loadWeatherByCoordinates(lat: Double, lon: Double, locationName: String) {
+    CoroutineScope(Dispatchers.Main).launch {
+        showLoading(true)
+        try {
+            val result = weatherRepository.getCurrentWeather(lat, lon)
+            result.onSuccess { weather -&gt;
+                currentWeather = weather
+                locationText.text = "${weather.name}, ${weather.sys.country}"
+                updateWeatherUI(weather)
+                loadHourlyForecast(lat, lon)
+                showLoading(false)
+            }.onFailure { error -&gt;
+                showError("Failed to load weather: ${error.message}")
+                showLoading(false)
+            }
+        } catch (e: Exception) {
+            showError("Error loading weather: ${e.message}")
+            showLoading(false)
+        }
+    }
+}</code></pre>
+
+        <h2 id="search-functionality">7. Search Functionality</h2>
+        
+        <h3>🔍 Search UI Implementation</h3>
+        <pre><code>private fun setupClickListeners() {
+    searchIcon.setOnClickListener {
+        toggleSearch()
+    }
+    
+    closeSearch.setOnClickListener {
+        hideSearch()
+    }
+    
+    searchEditText.addTextChangedListener(object : TextWatcher {
+        override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+        override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+        override fun afterTextChanged(s: Editable?) {
+            s?.let { query -&gt;
+                if (query.length &gt; 2) {
+                    searchCity(query.toString())
+                }
+            }
+        }
+    })
+}
+
+private fun toggleSearch() {
+    isSearchVisible = !isSearchVisible
+    if (isSearchVisible) {
+        showSearch()
+    } else {
+        hideSearch()
+    }
+}
+
+private fun showSearch() {
+    searchContainer.visibility = View.VISIBLE
+    searchEditText.requestFocus()
+    val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+    imm.showSoftInput(searchEditText, InputMethodManager.SHOW_IMPLICIT)
+}
+
+private fun hideSearch() {
+    searchContainer.visibility = View.GONE
+    searchEditText.text.clear()
+    val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+    imm.hideSoftInputFromWindow(searchEditText.windowToken, 0)
+}</code></pre>
+
+        <h3>🏙️ City Search Implementation</h3>
+        <pre><code>private fun searchCity(cityName: String) {
+    CoroutineScope(Dispatchers.Main).launch {
+        showLoading(true)
+        try {
+            val result = weatherRepository.getCurrentWeatherByCity(cityName)
+            result.onSuccess { weather -&gt;
+                currentWeather = weather
+                updateWeatherUI(weather)
+                showLoading(false)
+            }.onFailure { error -&gt;
+                showError("City not found: ${error.message}")
+                showLoading(false)
+            }
+        } catch (e: Exception) {
+            showError("Error searching city: ${e.message}")
+            showLoading(false)
+        }
+    }
+}</code></pre>
+
+        <h2 id="weather-icons">8. Weather Icon System</h2>
+        
+        <h3>🎯 Weather Icon Mapper</h3>
+        <div class="file-path">app/src/main/java/com/saksham/weatherapp/utils/WeatherIconMapper.kt</div>
+        <pre><code>package com.saksham.weatherapp.utils
+
+import com.saksham.weatherapp.R
+
+object WeatherIconMapper {
+    
+    fun getWeatherIcon(weatherCode: String): Int {
+        return when (weatherCode) {
+            "01d", "01n" -&gt; R.drawable.ic_sunny
+            "02d", "02n", "03d", "03n" -&gt; R.drawable.ic_sun_cloud
+            "04d", "04n" -&gt; R.drawable.ic_cloudy
+            "09d", "09n", "10d", "10n" -&gt; R.drawable.ic_rainy
+            "11d", "11n" -&gt; R.drawable.ic_rain_lightning
+            "13d", "13n" -&gt; R.drawable.ic_cloud_snow
+            "50d", "50n" -&gt; R.drawable.ic_cloudy
+            else -&gt; R.drawable.ic_sunny
+        }
+    }
+    
+    fun getWindIcon(speed: Double): Int {
+        return when {
+            speed &lt; 2.0 -&gt; R.drawable.ic_wind_light
+            speed &lt; 5.0 -&gt; R.drawable.ic_wind_medium
+            speed &lt; 10.0 -&gt; R.drawable.ic_wind_strong
+            else -&gt; R.drawable.ic_wind_levels
+        }
+    }
+    
+    fun getWindPercentage(speed: Double): Int {
+        return when {
+            speed &lt; 2.0 -&gt; 10
+            speed &lt; 5.0 -&gt; 30
+            speed &lt; 10.0 -&gt; 60
+            else -&gt; 90
+        }
+    }
+    
+    fun getCloudPercentage(clouds: Int): Int {
+        return clouds
+    }
+    
+    fun getSunPercentage(clouds: Int): Int {
+        return maxOf(0, 100 - clouds)
+    }
+}</code></pre>
+
+        <h3>🔄 Dynamic UI Updates</h3>
+        <pre><code>private fun updateWeatherUI(weather: WeatherResponse) {
+    // Update weather icon
+    val weatherIconRes = WeatherIconMapper.getWeatherIcon(weather.weather[0].icon)
+    weatherIcon.setImageResource(weatherIconRes)
+    
+    // Update weather condition
+    weatherCondition.text = weather.weather[0].description.replaceFirstChar { it.uppercase() }
+    
+    // Update date
+    val dateFormat = SimpleDateFormat("EEEE dd MMM yyyy", Locale.getDefault())
+    dateText.text = dateFormat.format(Date())
+    
+    // Update temperature
+    temperatureText.text = "${weather.main.temp.toInt()}°"
+    
+    // Update weather stats
+    cloudyPercentage.text = "${WeatherIconMapper.getCloudPercentage(weather.clouds.all)}%"
+    windPercentage.text = "${WeatherIconMapper.getWindPercentage(weather.wind.speed)}%"
+    sunnyPercentage.text = "${WeatherIconMapper.getSunPercentage(weather.clouds.all)}%"
+    
+    // Update wind icon
+    val windIconRes = WeatherIconMapper.getWindIcon(weather.wind.speed)
+    windIcon.setImageResource(windIconRes)
+}</code></pre>
+
+        <h2 id="error-handling">9. Error Handling</h2>
+        
+        <h3>🌐 Network Error Handling</h3>
+        <pre><code>suspend fun getCurrentWeather(latitude: Double, longitude: Double): Result&lt;WeatherResponse&gt; {
+    return try {
+        val response = apiService.getCurrentWeather(latitude, longitude, apiKey)
+        if (response.isSuccessful) {
+            Result.success(response.body()!!)
+        } else {
+            Result.failure(Exception("Failed to fetch weather data: ${response.code()}"))
+        }
+    } catch (e: Exception) {
+        Result.failure(e)
+    }
+}</code></pre>
+
+        <h3>💬 User-Friendly Error Messages</h3>
+        <pre><code>private fun showError(message: String) {
+    Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+}
+
+private fun showLoading(show: Boolean) {
+    loadingIndicator.visibility = if (show) View.VISIBLE else View.GONE
+    weatherCard.visibility = if (show) View.GONE else View.VISIBLE
+}</code></pre>
+
+        <h2 id="final-implementation">10. Final Implementation</h2>
+        
+        <h3>📱 Main Activity Complete Implementation</h3>
+        <div class="info-box">
+            <h4>Key Features:</h4>
+            <ul>
+                <li>Location permission handling</li>
+                <li>Real-time weather data loading</li>
+                <li>Search functionality</li>
+                <li>Dynamic UI updates</li>
+                <li>Error handling</li>
+                <li>Loading states</li>
+            </ul>
+        </div>
+
+        <h3>📅 Forecast Activity Implementation</h3>
+        <div class="info-box">
+            <h4>Key Features:</h4>
+            <ul>
+                <li>7-day forecast display</li>
+                <li>Grouped forecast data</li>
+                <li>Dynamic weather icons</li>
+                <li>Navigation handling</li>
+            </ul>
+        </div>
+
+        <h3>🔄 Complete App Flow</h3>
+        <ol>
+            <li><strong>App Launch</strong> → Request location permission</li>
+            <li><strong>Location Granted</strong> → Get current location</li>
+            <li><strong>API Call</strong> → Fetch weather data</li>
+            <li><strong>UI Update</strong> → Display weather information</li>
+            <li><strong>Search</strong> → Allow city search</li>
+            <li><strong>Forecast</strong> → Show 7-day forecast</li>
+            <li><strong>Error Handling</strong> → Handle network/location errors</li>
+        </ol>
+
+        <h2>🎯 Conclusion</h2>
+        
+        <div class="feature-box">
+            <h4>This weather app demonstrates:</h4>
+            <ul>
+                <li><strong>Modern Android Development</strong> with Kotlin and Material Design</li>
+                <li><strong>API Integration</strong> with Retrofit and proper error handling</li>
+                <li><strong>Location Services</strong> with permission management</li>
+                <li><strong>Search Functionality</strong> with real-time results</li>
+                <li><strong>Dynamic UI</strong> that updates based on real data</li>
+                <li><strong>Professional Architecture</strong> with Repository pattern</li>
+                <li><strong>User Experience</strong> with loading states and error messages</li>
+            </ul>
+        </div>
+
+        <div class="warning-box">
+            <h4>📋 Summary Statistics:</h4>
+            <ul>
+                <li><strong>Total Files Created:</strong> 25+</li>
+                <li><strong>Lines of Code:</strong> 1000+</li>
+                <li><strong>Features Implemented:</strong> 15+</li>
+                <li><strong>API Endpoints:</strong> 4</li>
+                <li><strong>Weather Icons:</strong> 10+</li>
+            </ul>
+        </div>
+
+        <p style="text-align: center; margin-top: 40px; font-size: 1.1em; color: #7f8c8d;">
+            The app successfully combines beautiful UI design with real-world functionality, 
+            providing users with accurate weather information and an intuitive interface.
+        </p>
+
+        <div style="text-align: center; margin-top: 30px; padding: 20px; background-color: #f8f9fa; border-radius: 5px;">
+            <h3 style="color: #2c3e50; margin-top: 0;">🚀 Ready to Build!</h3>
+            <p>Follow this guide step by step to create your own fully functional weather app!</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    
+    <!-- Weather App Colors -->
+    <color name="dark_purple">#FF2D1B69</color>
+    <color name="light_purple">#FF4A3C8A</color>
+    <color name="light_blue">#FF87CEEB</color>
+    <color name="card_background">#FF3A2A7A</color>
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_secondary">#FFB0B0B0</color>
+    <color name="accent_yellow">#FFFFD700</color>
+    <color name="accent_blue">#FF4169E1</color>
+    <color name="transparent">#00000000</color>
+</resources>
